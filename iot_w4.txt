@@ -1,0 +1,51 @@
+Q1. Schedule a cron job that echoes the current timestamp to a file named heartbeat.log every 10 seconds. What steps would you take?
+
+                                    Answer 1
+
+1 , create diontionary  for store shell script and log file
+2,  make shell script as print date in logfile by using file path ,in each  10 sec in a 1 minutes
+3, set the shell executable by using chmod +x “shell name”
+4, open the corntab tool and set run the shell in each minutes
+
+
+
+Q2. Write a simple bash script that logs fake temperature data every 10 seconds with timestamps.
+                                    
+                                    Answer 2
+
+#!/bin/bash
+
+path=”/home/ubuntu/Downloads/new”
+while true
+do
+	timestamp=$(date +”%Y-%m-%d  %H-%M-%S”)
+	temp=$((RANDOM % 20 +20 ))
+	echo “$timestamp -temperature: ${emp}”   >>”$path/temperature_${timestamp}.log”
+	sleep 10
+done
+
+
+Q3. What is the cron expression to run a job every 5 minutes? Modify it to run a cleanup task daily at 3 AM.
+                                    
+                                     Answer 3
+
+cron expression to run a job every 5 minutes
+  */5 * * * *
+  
+Modify it to run a cleanup task daily at 3 AM.
+03 * * * find  /home/ubuntu/Downloads/new / -name  “*.log” -type f -mmin +1440 -delete
+
+
+Q4. Demonstrate how to create a symbolic link for a file data.txt located in /home/user/logs.
+	                               
+                                    Answer 4
+
+ln -s home/user/logs/data.txt new_symboliclink
+
+
+Q5 . You have logs generated every 10 seconds. Write a  cron job to delete all .log files older than 1 day inside the logs/ directory.
+                                   
+                                    Answer 5
+
+* * * * * find /home/ubuntu/Downloads/new/ -name “*.log”  -type f -mmin +1440 -delete
+
